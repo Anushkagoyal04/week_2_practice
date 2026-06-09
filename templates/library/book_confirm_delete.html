@@ -1,0 +1,22 @@
+{# book_confirm_delete.html — reused for both Book and Author deletion #}
+{% extends "library/base.html" %}
+{% block title %}Delete {{ type|title }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5 text-center">
+    <div class="card border-danger shadow-sm">
+      <div class="card-body py-5">
+        <h4 class="text-danger mb-3">⚠️ Confirm Deletion</h4>
+        <p class="mb-4">Are you sure you want to delete <strong>{{ object }}</strong>?<br>
+          {% if type == 'author' %}<span class="text-muted small">This will also delete all their books.</span>{% endif %}
+        </p>
+        <form method="post" class="d-inline">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger me-2">Yes, Delete</button>
+          <a href="javascript:history.back()" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

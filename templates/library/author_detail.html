@@ -1,0 +1,30 @@
+{% extends "library/base.html" %}
+{% block title %}{{ author.name }}{% endblock %}
+{% block content %}
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-dark text-white d-flex justify-content-between">
+    <h5 class="mb-0">{{ author.name }}</h5>
+    <div>
+      <a href="{% url 'author_update' author.pk %}" class="btn btn-sm btn-warning">Edit</a>
+      <a href="{% url 'author_delete' author.pk %}" class="btn btn-sm btn-danger">Delete</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <p><strong>Email:</strong> {{ author.email }}</p>
+    <p><strong>Bio:</strong> {{ author.bio|default:"No bio available." }}</p>
+  </div>
+</div>
+<h5>Books by {{ author.name }}</h5>
+{% if books %}
+  <ul class="list-group">
+    {% for book in books %}
+      <li class="list-group-item d-flex justify-content-between">
+        <a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a>
+        <span class="text-muted small">{{ book.published_year }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="text-muted">No books yet.</p>
+{% endif %}
+{% endblock %}
