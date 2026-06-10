@@ -1,6 +1,11 @@
-# Library CRUD App
+#  Library CRUD App
 
-A Django practice project to manage Books and Authors.
+A full-stack Django web app to manage Books and Authors built as an internship practice project.
+
+## Tech Stack
+- Python & Django
+- SQLite (database)
+- Bootstrap 5 (UI)
 
 ## Setup
 
@@ -16,10 +21,10 @@ python manage.py runserver
 Visit **http://127.0.0.1:8000**
 
 ## Features
-- Create, Read, Update, Delete Books & Authors
-- Search & filter books
+- Add, view, edit and delete Books & Authors
+- Search and filter books
 - Admin panel at `/admin/`
 
-## Stack
-Python · Django · SQLite 
+
+Made as a Django internship practice project.
 
