@@ -7,18 +7,10 @@ class AuthorForm(forms.ModelForm):
         model = Author
         fields = ['name', 'email', 'bio']
         widgets = {
-            'bio': forms.Textarea(attrs={'rows': 4}),
+            'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter author name'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'Enter email'}),
+            'bio': forms.Textarea(attrs={'class': 'form-control', 'rows': 4, 'placeholder': 'Short bio'}),
         }
-
-    def clean_email(self):
-        email = self.cleaned_data.get('email')
-        # Exclude current instance when editing (to allow saving same email)
-        qs = Author.objects.filter(email=email)
-        if self.instance.pk:
-            qs = qs.exclude(pk=self.instance.pk)
-        if qs.exists():
-            raise forms.ValidationError("An author with this email already exists.")
-        return email
 
 
 class BookForm(forms.ModelForm):
@@ -26,19 +18,11 @@ class BookForm(forms.ModelForm):
         model = Book
         fields = ['title', 'author', 'genre', 'published_year', 'isbn', 'description', 'available']
         widgets = {
-            'description': forms.Textarea(attrs={'rows': 4}),
+            'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter book title'}),
+            'author': forms.Select(attrs={'class': 'form-select'}),
+            'genre': forms.Select(attrs={'class': 'form-select'}),
+            'published_year': forms.NumberInput(attrs={'class': 'form-control', 'placeholder': 'e.g. 2023'}),
+            'isbn': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'e.g. 9781234567890'}),
+            'description': forms.Textarea(attrs={'class': 'form-control', 'rows': 4}),
+            'available': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
         }
-
-    def clean_published_year(self):
-        year = self.cleaned_data.get('published_year')
-        if year and (year < 1000 or year > 2100):
-            raise forms.ValidationError("Please enter a valid year between 1000 and 2100.")
-        return year
-
-    def clean_isbn(self):
-        isbn = self.cleaned_data.get('isbn')
-        if isbn:
-            isbn = isbn.replace('-', '').replace(' ', '')
-            if len(isbn) not in (10, 13):
-                raise forms.ValidationError("ISBN must be 10 or 13 digits.")
-        return isbn
